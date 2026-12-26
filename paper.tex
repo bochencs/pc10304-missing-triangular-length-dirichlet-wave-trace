@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{A Missing Triangular Length in the Dirichlet Wave Trace (PC-10304)}
+\author{Bo Chen\\ \small University of Hong Kong}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve PC-10304 affirmatively by constructing a single bounded planar domain $\Omega \subset \mathbb{R}^2$ with $C^\infty$ boundary of strictly positive curvature for which $L = 3\sqrt{3}$ is an isolated billiard length (strictly below the perimeter), realized by exactly four primitive nondegenerate equilateral triangles, yet the Dirichlet wave trace $w(t) = \sum_k \cos(t\lambda_k)$ is $C^\infty$ on an open neighborhood of $L$. This settles the all-orders smooth single-table question left open by Koval and Vig (\texttt{arXiv:2408.09238v2}, Theorem~1.1). Prescribing distinct curvatures on four same-period triangles cancels the leading Maslov phases identically at order zero, and an inductive Borel-type perturbation of $(2j+2)$-th radial derivatives at two selected vertices kills every higher wave-trace coefficient on one smooth table.
+\end{abstract}
+
+\section{Main Theorem and the Four Equilateral Triangles}
+
+\begin{theorem}\label{thm:main}
+There exists a bounded planar domain $\Omega \subset \mathbb{R}^2$ with $C^\infty$ boundary of strictly positive curvature for which $L = 3\sqrt{3} < |\partial\Omega|$ is an isolated billiard length realized by exactly four primitive nondegenerate equilateral triangles, and the Dirichlet wave trace $w(t) = \sum_k \cos(t\lambda_k)$ is $C^\infty$ on an open interval $I \ni L$.
+\end{theorem}
+
+Represent $\partial\Omega$ radially as $X(\theta) = R(\theta)e(\theta)$, $e(\theta) = (\cos\theta, \sin\theta)$. For $r = 0,1,2,3$ and $k = 1,2,3$, mark the twelve angles $\theta_{r,k} = 2\pi r\sqrt{2}/100 + 2\pi(k-1)/3$, prescribing $R = 1$ and $R' = 0$ at each mark. Because the offsets between triples are irrational multiples of $2\pi$, any closed reflected ray using only marks is one of the four equilateral triangles $T_r$ (length $L = 3\sqrt{3}$) or an iterate.
+
+In arclength coordinates (with $ds/d\theta = 1$ at each mark), the length Hessian of $F = d_{12} + d_{23} + d_{31}$ at $T_r$ is $H_r = b M_r$, where $\gamma = \sqrt{3}/2$, $d = \sqrt{3}$, $b = \gamma^2/d = \sqrt{3}/4$, and $M_r = \mathbf{1}\mathbf{1}^{\mathsf T} + \operatorname{diag}(x, x, z)$ with $(x, x, z) = (1 - 4\kappa_1, 1 - 4\kappa_2, 1 - 4\kappa_3)$:
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$r$ & $x$ & $z$ & $\det M_r$ & $\operatorname{sgn} H_r$ & $b(H_r^{-1})_{33}$ \\
+\midrule
+$0$ & $-3$ & $-37/12$ & $-1/4$ & $-3$ & $-12$ \\
+$1$ & $-3$ & $-35/12$ & $+1/4$ & $-1$ & $+12$ \\
+$2$ & $1/2$ & $-2/5$ & $-1/4$ & $+1$ & $-5$ \\
+$3$ & $1/2$ & $0$ & $+1/4$ & $+3$ & $+5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus $|\det H_r| = b^3/4$, $\operatorname{sgn} H_r = 2r - 3$, and $(H_r^{-1})_{33} = x(x+2)/(b\det M_r) \ne 0$ for all $r$ (verified in \texttt{check\_10304.py}). All prescribed curvatures are positive with $|1 - \kappa_i| \le 7/8$; adding disjoint smooth bumps $(1 - \kappa_i)\delta^2\psi((\theta - \theta_i)/\delta)$ with $\psi(u) = \tfrac{1}{2}u^2\chi(\log|u|/A)$ ($\|\psi''\|_\infty < 1 + 1/16$) yields a strictly convex smooth radial graph arbitrarily close to the unit circle in $C^1$ with perimeter $> L$.
+
+\section{Isolation and $C^3$ Stability of the Length}
+
+Choose a smooth nonnegative function $v(\theta)$ positive off the marks and flat at them, and deform $R \mapsto R + uv$. For every $q \ge 2$, any closed $q$-link ray using at least one unmarked vertex has $\partial_u P_q > 0$, so on the smooth hypersurface $\{P_q = L, \partial_u P_q > 0\}$ critical configurations correspond to critical values of the projection onto $u$. By Sard's theorem and a countable union over $q$, fixing a regular value $u$ yields $R_*$ whose only length-$L$ closed rays are $T_0, T_1, T_2, T_3$.
+
+Moreover, there exist a $C^3$ ball around $R_*$ and an open interval $I \ni L$ ($0 < \inf I$, $\sup I < |\partial\Omega|$) such that every smooth graph in the ball with the prescribed $2$-jets has no other closed rays of length in $I$: if a sequence of extra rays had lengths tending to $L$, the uniform incidence estimate $|\log a' - \log a| \le C\ell$ along chords shows that one short chord forces all chords to vanish in the same boundary orientation, making their arc lengths sum to at least $|\partial\Omega_*| > L$; boundedness of the link count and local injectivity of $\nabla F$ near the nondegenerate critical points then exclude extra rays. Fix a real cutoff $\rho \in C_c^\infty(I)$ equal to $1$ near $L$.
+
+\section{Local Causal Layer Formula for the Weighted Boundary Trace}
+
+Set $D = \sqrt{-\Delta_{\mathrm{Dir}}}$, let $B(t; s', s)$ be the double outward normal derivative of $\sin(tD)/D$, $B_f(t) = \int_{\partial\Omega} f(s)B(t; s, s)\, ds$, and $\mathcal{W}(\lambda) = \langle w, \rho(t)e^{i\lambda t} \rangle$. Hadamard's formula \cite{HZ12} gives $\dot{w}(t) = \frac{t}{2} B_f(t)$ for outward normal speed $f$, and dilation ($f = X\cdot\nu$) gives $-\partial_t w = \frac{1}{2} B_{X\cdot\nu}$, hence
+\[
+i\lambda \mathcal{W}(\lambda) = \frac{1}{2}\langle B_{X\cdot\nu}, \rho(t)e^{i\lambda t}\rangle + O(\lambda^{-\infty}).
+\]
+Let $V$ be the free retarded single layer restricted to $\partial\Omega$ and $\Lambda$ the sum of interior and exterior retarded Dirichlet-to-Neumann maps, so $V\Lambda = 1$ (and $B = -\Lambda$ at positive time difference). By Melrose--Taylor propagation \cite{MT} and Hezari--Zelditch \cite{HZ12}, on $I$ only the $24$ transverse three-link returns along $T_0, \dots, T_3$ contribute (gliding rays require length $\ge |\partial\Omega|$). Away from tangency, $V = V_0 + V_1$ where $V_0$ is elliptic pseudodifferential with symbol $i/(2\tau\gamma)$ (microlocal inverse $Q$ of symbol $-2i\tau\gamma$) and $V_1$ is the chord kernel of leading amplitude $c\,\tau^{-1/2} d_{ij}^{-1/2}$ ($c = e^{i\pi/4}/\sqrt{8\pi}$) \cite{HaZ04}. Solving $V_0 \Lambda_k + V_1 \Lambda_{k-1} = 0$ inductively for $k = 1,2,3$ gives the three-link branch $B = Q V_1 Q V_1 Q V_1 Q$ modulo smooth kernels. Retaining both intermediate arclength variables avoids focal projections and yields, for any $a \in C_c^\infty(I)$,
+\[
+\langle B_f, a(t)e^{i\lambda t} \rangle \equiv \sum_{24\text{ orderings}} \lambda^{5/2} \int e^{i\lambda F(s_1,s_2,s_3)} f(s_1) A_a(s_1,s_2,s_3,\lambda)\, ds_1 ds_2 ds_3 \pmod{O(\lambda^{-\infty})},
+\]
+with common nonzero leading constant $A_{a,0} = a(L) C_*$, $C_* = (-2i\gamma)^4 c^3 d^{-3/2}$, independent of $f$, and smooth dependence of all stationary-phase coefficients on smooth graph deformations.
+
+\section{Inductive Cancellation of All Coefficients on a Single Smooth Table}
+
+By stationary phase, $\mathcal{W}(\lambda) \sim e^{i\lambda L} \sum_{j \ge 0} W_j \lambda^{-j}$, and at order zero the four Maslov phases cancel identically:
+\[
+W_0 = \frac{6(2\pi)^{3/2} C_*}{2i\sqrt{b^3/4}} \sum_{r=0}^3 e^{i\pi(2r-3)/4} = 0.
+\]
+For $j \ge 1$ and $n = 2j + 2$, vary $R_u = R + u h$ ($0 \le u \le 1$) inside the stability ball with $h$ vanishing to order $< n$ at all marks and $h^{(n)}$ nonzero only at the third vertices of $T_0, T_1$ with values $a_0, a_1 \in \mathbb{R}$. Under the Hadamard variation ($a(t) = t\rho(t)/2$), any stationary-phase term at relative order $m$ using $\ell$ cubic-or-higher phase factors applies $2(m+\ell) - 3\ell$ derivatives to the amplitude; at $m = j+1$, all $2j+2$ derivatives must hit $f$ via the pure Gaussian operator ($\ell = 0$), yielding
+\[
+e^{-i\lambda L}\partial_u \mathcal{W}_u(\lambda) = S_j \lambda^{-j} + O_u(\lambda^{-j-1}),
+\qquad
+S_j = \frac{L(2\pi)^{3/2} C_*}{\sqrt{b^3/4}}\frac{(i/2)^{j+1}}{(j+1)!} \sum_{r=0}^1 e^{i\pi(2r-3)/4} \big((H_r^{-1})_{33}\big)^{j+1} a_r.
+\]
+Covering $[0,1]$ by closed sets where the $O_u(N^{-j-1})$ remainder at integer frequencies $N \in \mathbb{N}$ is bounded by $k N^{-j-1}$ and applying the Baire category theorem on subintervals yields $W'_m(u) = 0$ ($m < j$) and $W'_j(u) = S_j$ everywhere by continuity of $W'_m$, hence $W_j(R + h) - W_j(R) = S_j$. Because $(H_0^{-1})_{33}, (H_1^{-1})_{33} \in \mathbb{R}\setminus\{0\}$ and the two phases have ratio $i$, $(a_0, a_1) \mapsto S_j$ is surjective onto $\mathbb{C}$.
+
+Inductively killing $W_j$ by disjoint smooth bumps $h_j$ at $\theta_{0,3}, \theta_{1,3}$ with $\operatorname{supp}(h_j)$ shrunk so $\|h_j\|_{C^{j+2}} < \delta_0 2^{-j}$ (valid since $j+2 < 2j+2$) produces a $C^\infty$-convergent limit $R_\infty = R_* + \sum_{j\ge 1} h_j$ inside the stability ball. Joining the $j$-th stage to $R_\infty$ by a straight segment (zero jets through order $2j+2$ at all marks) preserves $W_0 = \dots = W_j = 0$ for every $j$, so $\mathcal{W}(\lambda) = O(\lambda^{-\infty})$ as $\lambda \to \pm\infty$ and $\rho w \in C^\infty$. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{HZ12}
+H.~Hezari and S.~Zelditch, \emph{$C^\infty$ spectral rigidity of the ellipse}, Analysis \& PDE \textbf{5}, 1105--1132 (2012).
+\bibitem{HZ22}
+H.~Hezari and S.~Zelditch, \emph{One can hear the shape of ellipses of small eccentricity}, arXiv:1907.03882v2 (2022).
+\bibitem{HaZ04}
+A.~Hassell and S.~Zelditch, \emph{Quantum ergodicity of boundary values of eigenfunctions}, Commun.\ Math.\ Phys.\ \textbf{248}, 119--168 (2004), arXiv:math/0211140.
+\bibitem{KV26}
+I.~Koval and A.~Vig, \emph{Silent Orbits and Cancellations in the Wave Trace}, arXiv:2408.09238v2 (2026).
+\bibitem{MT}
+R.~B.~Melrose and M.~E.~Taylor, \emph{Boundary Problems for Wave Equations with Grazing and Gliding Rays}, monograph, \S\S7.3--7.4 and Appendix~C.
+\end{thebibliography}
+
+\end{document}

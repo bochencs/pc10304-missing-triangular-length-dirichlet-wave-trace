@@ -1,0 +1,5 @@
+T0  det(M)=-1/4  positive=0  (M^-1)_33=-12
+T1  det(M)=1/4  positive=1  (M^-1)_33=12
+T2  det(M)=-1/4  positive=2  (M^-1)_33=-5
+T3  det(M)=1/4  positive=3  (M^-1)_33=5
+Checked all 24 marked orderings and exact leading phase cancellation.
